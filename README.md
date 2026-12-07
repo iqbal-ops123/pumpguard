@@ -55,6 +55,12 @@ Note: Binance blocks some countries and some cloud servers. The skill needs to r
 python3 skill/pumpguard/scan.py            # 10 most fragile coins right now
 python3 skill/pumpguard/scan.py PEPE RAVE  # check specific coins
 python3 skill/pumpguard/scan.py --json BTC # raw numbers
+python3 skill/pumpguard/bscflows.py 0xTOKEN --hours 14   # trace BNB Chain transfers
+python3 skill/pumpguard/history.py EVAAUSDT              # earlier spikes and what followed
+python3 skill/pumpguard/watch.py auto EVAA               # watch the top holders
+python3 skill/pumpguard/watch.py check                   # report if any of them moved
+python3 skill/pumpguard/runners.py                      # coins that look like past runners (6-8 min)
+python3 -m unittest discover tests                       # run the tests
 ```
 
 On Windows, use `py` instead of `python3`, for example `py skill\pumpguard\scan.py PEPE`.
@@ -93,3 +99,19 @@ This is a research and education tool. It is not financial advice. A high score 
 ## License
 
 MIT
+
+
+## BNB Chain trace, spike history and watchlist
+
+- `bscflows.py` reads the last hours of coin transfers on BNB Chain, finds wallets that collect coins from many places, follows coins passed through middle wallets, and shows how much reached labeled exchange wallets. It cannot see trades inside exchanges or private deals.
+- `history.py` finds the coin's earlier run-ups of 1.8x or more and shows what happened in the next 14 and 30 days. Past behavior is not a forecast.
+- `watch.py` saves the biggest holders and prints one summary when any of them moves coins to an exchange, a pool or another wallet.
+- Exchange wallet labels live in `skill/pumpguard/labels.json`. Labels marked "likely" are inferences, not confirmed.
+
+## Runner finder
+
+- `runners.py` learns from past pumps instead of fixed rules. It finds every Binance USDT perpetual that closed 80% or more higher within 7 days over about the last 5 months, measures what each coin looked like the day before the move (volume jump, slow volume build-up, buyer aggression, how tight the price range was, distance below its old high, last-week change, funding), and compares those days with ordinary days to learn which signs actually matter.
+- It checks itself: it learns from older pumps only, then reports what share of the last 30 days' pumps it would have ranked in its top 10% (random picking would get 10%).
+- It then scores every coin today, skips coins already up 60%+ in a week, and lists the 2 or 3 closest matches with open interest change, market cap and the top-trader long/short ratio.
+- First run (December 6, 2026): 521 coins, 113 past runners. Most runners had just dropped hard and sat far below their old high, so the pattern it found is a sharp rebound from a beaten-down level, not a slow build-up. In the self-check, 28% of 18 recent runners were in its top 10%. That is better than random but a small test, and most matches will not pump.
+- It uses daily price data and funding only. Binance keeps open interest history for 30 days, so build-up in borrowed money is not part of the learning yet.

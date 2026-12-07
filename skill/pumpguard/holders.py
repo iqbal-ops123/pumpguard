@@ -57,6 +57,9 @@ KNOWN_WALLETS = {
     "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2": "Bybit (exchange)",
     "5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD": "OKX (exchange)",
     "H8sMJSCQxfKiFTCfDR3DUMLPwcRbM61LGFJ8N4dK3WjS": "Coinbase (exchange)",
+    # Base. BaseScan shows contract creator "Sablier: Deployer" and token tracker "Sablier Lockup NFT".
+    # A shared vesting contract: its balance is locked streams for many recipients, not one holder.
+    "0xe261b366f231b12fcb58d6bbd71e57faee82431d": "Sablier lockup (vesting contract)",
 }
 
 
@@ -72,19 +75,33 @@ NOT_INSIDER_WORDS = ("exchange", "binance", "okx", "bybit", "bitget", "gate", "k
                      "dedust", "ston", "burn", "dead", "null", "lock", "vesting", "timelock")
 
 
+FAILURES: list = []  # lookups that failed in this run: {"source", "what", "reason"}
+
+
+def note_failure(url: str, reason: str):
+    parts = urllib.parse.urlsplit(url)
+    FAILURES.append({"source": parts.netloc, "what": parts.path[:90], "reason": reason})
+
+
 def _get(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    reason = "no answer"
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
+            reason = f"HTTP {e.code}"
             if e.code == 429:  # free tiers are rate limited; wait and retry
+                reason = "rate limited (HTTP 429)"
                 time.sleep(10 * (attempt + 1))
                 continue
+            note_failure(url, reason)
             return None
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
+            reason = type(e).__name__
             time.sleep(2 * (attempt + 1))
+    note_failure(url, reason)
     return None
 
 

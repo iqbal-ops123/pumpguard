@@ -1,0 +1,15 @@
+{
+  "about": "Exchange wallets on BNB Chain that PumpGuard treats as exchanges. Add more with a pull request. Every entry needs a confidence ('confirmed' = a block explorer shows the label, 'likely' = inferred from on-chain behavior) and a source anyone can check. Never add a wallet you cannot back up.",
+  "addresses": {
+    "0x0d0707963952f2fba59dd06f2b425ace40b492fe": {
+      "label": "Gate 1",
+      "confidence": "confirmed",
+      "source": "BscScan address label 'Gate 1'"
+    },
+    "0xed9ab5bc05a0152b9dc2f7902e8369af7bc18771": {
+      "label": "Bitget",
+      "confidence": "likely",
+      "source": "First funded by a wallet labeled Bitget; not labeled on BscScan. Inference only."
+    }
+  }
+}

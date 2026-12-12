@@ -115,3 +115,7 @@ MIT
 - It then scores every coin today, skips coins already up 60%+ in a week, and lists the 2 or 3 closest matches with open interest change, market cap and the top-trader long/short ratio.
 - First run (December 6, 2026): 521 coins, 113 past runners. Most runners had just dropped hard and sat far below their old high, so the pattern it found is a sharp rebound from a beaten-down level, not a slow build-up. In the self-check, 28% of 18 recent runners were in its top 10%. That is better than random but a small test, and most matches will not pump.
 - It uses daily price data and funding only. Binance keeps open interest history for 30 days, so build-up in borrowed money is not part of the learning yet.
+
+## Research
+
+- [Bitget pre-pump setup study, Dec 12 2026](research/bitget-prepump-2026-12-12/): the same learn-from-past-pumps idea as `runners.py`, run on Bitget USDT-M perpetuals with 30 days of open interest, long/short and taker history. A short-leaning crowd was the clearest sign before fast pumps; the self-test caught 21% of pumps against 10% for random picking. Includes the code, event lists, model tables and that day's ranking.

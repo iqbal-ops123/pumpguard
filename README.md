@@ -8,6 +8,8 @@ A free, open-source Claude skill and scanner. Ask Claude "check EVAA" and get a 
 
 *A real check from 16 Nov 2026. Research only, not financial advice.*
 
+**▶ [Watch the PumpGuard demo on TikTok](https://www.tiktok.com/@antraxxtrades/video/7719040031175871750)** · More from [@antraxxtrades](https://www.tiktok.com/@antraxxtrades)
+
 **Quick start** (Python 3.8+, no installs, no API keys):
 
 ```
